@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>1-Day Lake Manyara Joining Group Safari from Arusha </title>
     <meta name="description" content="Join a 1-day Lake Manyara National Park safari from Arusha with fellow travellers. Hotel pickup, a shared vehicle, guide, park fees and picnic lunch. USD 220 per person.">
-    <link rel="canonical" href="https://deeptanzaniatours.com/joining%20group%20safaris/lake-manyara-national-park-joining-group-safari.php">
+    <link rel="canonical" href="https://deeptanzaniatours.com/joining-group-safaris/lake-manyara-national-park-joining-group-safari.php">
     <meta property="og:type" content="website">
     <meta property="og:title" content="1-Day Lake Manyara Joining Group Safari | Deep Tanzania Tours">
     <meta property="og:description" content="Birdlife, forest scenery and a shared safari adventure. Travel from Arusha to Lake Manyara and back in one day.">
-    <meta property="og:url" content="https://deeptanzaniatours.com/joining%20group%20safaris/lake-manyara-national-park-joining-group-safari.php">
+    <meta property="og:url" content="https://deeptanzaniatours.com/joining-group-safaris/lake-manyara-national-park-joining-group-safari.php">
     <meta property="og:image" content="https://deeptanzaniatours.com/img/lake-manyara-national-park.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="../img/favicon-icon.png">

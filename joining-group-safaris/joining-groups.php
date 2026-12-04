@@ -5,7 +5,7 @@
     <link rel="icon" type="image/png" href="../img/favicon-icon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="canonical" href="https://deeptanzaniatours.com/joining%20group%20safaris/joining-groups.php">
+    <link rel="canonical" href="https://deeptanzaniatours.com/joining-group-safaris/joining-groups.php">
     <title>Tanzania Joining Group Safaris | Deep Tanzania Tours</title>
     <meta name="description" content="Explore affordable Tanzania joining group safari packages with Deep Tanzania Tours. Compare 1 to 6-day shared safaris starting in Arusha, with prices from USD 220 per person.">
     <meta property="og:type" content="website">

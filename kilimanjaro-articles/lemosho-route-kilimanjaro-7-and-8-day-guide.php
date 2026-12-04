@@ -12,12 +12,12 @@
 
     <meta name="keywords" content="Lemosho Route Kilimanjaro, 8 day Lemosho route, 7 day Lemosho route, Lemosho route itinerary, Lemosho route elevations, Lemosho camps, Kilimanjaro first time climbers, Deep Tanzania Tours">
 
-    <link rel="canonical" href="https://tanzaniaadventures.co.tz/kilimanjaro-articles/lemosho-route-kilimanjaro.php">
+    <link rel="canonical" href="https://deeptanzaniatours.com/kilimanjaro-articles/lemosho-route-kilimanjaro-7-and-8-day-guide.php">
 
     <meta property="og:title" content="Kilimanjaro Lemosho Route | 7 & 8 Day Climbing Guide">
     <meta property="og:description" content="Compare the 7-day and 8-day Lemosho Route and review camp elevations, distances, walking times, scenery, difficulty and acclimatization.">
     <meta property="og:image" content="https://tanzaniaadventures.co.tz/img/mount-kilimanjaro-climbing-banner.jpg">
-    <meta property="og:url" content="https://tanzaniaadventures.co.tz/kilimanjaro-articles/lemosho-route-kilimanjaro.php">
+    <meta property="og:url" content="https://deeptanzaniatours.com/kilimanjaro-articles/lemosho-route-kilimanjaro-7-and-8-day-guide.php">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Deep Tanzania Tours">
 
@@ -375,7 +375,7 @@
             "name": "Deep Tanzania Tours",
             "url": "https://tanzaniaadventures.co.tz/"
         },
-        "mainEntityOfPage": "https://tanzaniaadventures.co.tz/kilimanjaro-articles/lemosho-route-kilimanjaro.php"
+        "mainEntityOfPage": "https://deeptanzaniatours.com/kilimanjaro-articles/lemosho-route-kilimanjaro-7-and-8-day-guide.php"
     }
     </script>
     <link rel="stylesheet" href="../style/hero.css?v=1">

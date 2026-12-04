@@ -9,12 +9,12 @@
 
     <meta name="description" content="Plan your Zanzibar beach holiday with Deep Tanzania Tours. Learn about Stone Town, Nungwi, Kendwa, Paje, Jambiani, beach resorts, best time to visit, Zanzibar costs, safari and beach packages, transfers, flights and travel tips.">
     <meta name="keywords" content="Zanzibar travel guide, Zanzibar beach holiday, Zanzibar safari and beach, Stone Town Zanzibar, Nungwi beach Zanzibar, Kendwa beach Zanzibar, Paje beach Zanzibar, Jambiani beach Zanzibar, Zanzibar honeymoon, Zanzibar family holiday, Zanzibar vacation packages, Tanzania safari and Zanzibar packages">
-    <link rel="canonical" href="https://tanzaniaadventures.co.tz/zanzibar-travel-guide.php">
+    <link rel="canonical" href="https://deeptanzaniatours.com/zanzibar-and-safari/zanzibar.php">
 
     <meta property="og:title" content="Zanzibar Travel Guide | Beaches, Stone Town, Best Time, Costs & Holiday Tips">
     <meta property="og:description" content="Plan your Zanzibar beach holiday with Deep Tanzania Tours. Learn about Stone Town, Nungwi, Kendwa, Paje, Jambiani, beach resorts, best time to visit, Zanzibar costs, safari and beach packages, transfers, flights and travel tips.">
     <meta property="og:image" content="https://tanzaniaadventures.co.tz/img/zanzibar-travel-guide.jpg">
-    <meta property="og:url" content="https://tanzaniaadventures.co.tz/zanzibar-travel-guide.php">
+    <meta property="og:url" content="https://deeptanzaniatours.com/zanzibar-and-safari/zanzibar.php">
     <meta property="og:type" content="article">
 
     <meta name="twitter:card" content="summary_large_image">

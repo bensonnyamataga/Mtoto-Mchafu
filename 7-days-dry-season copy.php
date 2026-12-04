@@ -10,7 +10,7 @@
     <meta name="keywords" content="Tanzania safari in dry season 7 day itinerary, dry season safari Tanzania, Great Migration safari, Serengeti dry season, July to October safari, Northern Circuit safari">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="canonical" href="https://deeptanzaniatours.com/migrational-seasonal/7-days-dry-season.php" />
+    <link rel="canonical" href="https://deeptanzaniatours.com/7-days-dry-season%20copy.php" />
     <link rel="stylesheet" href="../style/package.css">
    <link rel="stylesheet" href="../style/style.css">
      <link rel="stylesheet" href="../style/remove-highlight-icons.css">

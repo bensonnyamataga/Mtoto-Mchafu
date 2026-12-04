@@ -10,7 +10,7 @@
     <meta name="keywords" content="2 day mid-range safari Tanzania, comfortable lodge safari, short Tanzania safari, Tarangire National Park, Ngorongoro Crater, luxury safari Tanzania, wildlife encounters">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="canonical" href="https://deeptanzaniatours.com/2-days-camping-safari.php" />
+    <link rel="canonical" href="https://deeptanzaniatours.com/2-days-mid-range-safari.php" />
    <link rel="stylesheet" href="style/style.css">
    <script src="script/script.js"></script>
 

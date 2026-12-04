@@ -10,7 +10,7 @@
     <meta name="keywords" content="4 day safari Tanzania, mid-range Tanzania safari, Tarangire National Park, Serengeti safari, Ngorongoro Crater tour, affordable Tanzania safari, luxury camping Tanzania, exclusive African safari">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="canonical" href="https://deeptanzaniatours.com/4-day-camping-safari-safari.php" />
+    <link rel="canonical" href="https://deeptanzaniatours.com/4-day-mid-range-safari-safari.php" />
    <link rel="stylesheet" href="style/style.css">
    <script src="script/script.js"></script>
 

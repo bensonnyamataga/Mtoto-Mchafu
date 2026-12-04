@@ -10,7 +10,7 @@
     <meta name="keywords" content="5 days luxury safari from Zanzibar to Serengeti and Ngorongoro Crater, luxury safari Zanzibar, Serengeti luxury safari, Ngorongoro luxury lodge, Meliá Serengeti, honeymoon safari Tanzania">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="canonical" href="https://deeptanzaniatours.com/safari-package/5-days-luxury-safari-zanzibar-serengeti-ngorongoro.php" />
+    <link rel="canonical" href="https://deeptanzaniatours.com/zanzibar-and-safari/5-days-luxury-safari-zanzibar-serengeti-ngorongoro.php" />
     <link rel="stylesheet" href="../style/package.css">
    <link rel="stylesheet" href="../style/style.css">
      <link rel="stylesheet" href="../style/remove-highlight-icons.css">

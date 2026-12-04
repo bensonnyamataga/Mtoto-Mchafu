@@ -10,7 +10,7 @@
     <meta name="keywords" content="10-day Tanzania safari and Zanzibar beach holiday, Serengeti to Zanzibar flight, fly from Serengeti to Zanzibar, Tanzania safari and beach, Zanzibar beach holiday">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="canonical" href="https://deeptanzaniatours.com/safari-and-beach/10-day-tanzania-safari-zanzibar-beach-holiday.php" />
+    <link rel="canonical" href="https://deeptanzaniatours.com/zanzibar-and-safari/10-day-tanzania-safari-zanzibar-beach-holiday.php" />
     <link rel="stylesheet" href="../style/package.css">
    <link rel="stylesheet" href="../style/style.css">
      <link rel="stylesheet" href="../style/remove-highlight-icons.css">
