@@ -1,6 +1,6 @@
 <?php
 $siteRoot = dirname(__DIR__);
-$pageUrl = 'https://deeptanzaniatours.com/ndutu-southern-serengeti/3-days-ndutu-safari-from-zanzibar.php';
+$pageUrl = 'https://deeptanzaniatours.com/migrational-seasonal/3-days-ndutu-safari-from-zanzibar.php';
 $pageTitle = '3 Days Ndutu Safari from Zanzibar';
 $pageDescription = 'Fly from Zanzibar to Ndutu for a 3-day seasonal safari with two nights at Tanzania Bush Camps, a full Ndutu game drive and Ngorongoro Crater. Mid-December–March.';
 $faqs = [
