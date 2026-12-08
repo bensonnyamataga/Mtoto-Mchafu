@@ -5,6 +5,7 @@ $residentSafari = [
     'start' => '2026-12-20',
     'end' => '2026-12-21',
     'whatsapp' => '255655147108',
+    'remaining_seats' => 4, // Update manually when availability changes.
     'prices' => ['Dar es Salaam' => 650000, 'Arusha' => 470000, 'Moshi' => 500000],
     'departure_times' => ['Dar es Salaam' => '07:00', 'Arusha' => '08:30', 'Moshi' => '05:30'],
     'meeting_points' => ['Arusha' => 'Arusha Shoppers', 'Moshi' => 'NSSF Complex'],
@@ -31,13 +32,14 @@ $rsDates = $rsStart->format('j F') . '–' . $rsEnd->format('j F Y');
 if ($rsStart->format('F Y') === $rsEnd->format('F Y')) {
     $rsDates = $rsStart->format('j') . '–' . $rsEnd->format('j F Y');
 }
+$rsSwTimeLabels = ['07:00' => 'Saa moja asubuhi', '08:30' => 'Saa mbili na nusu asubuhi', '05:30' => 'Saa kumi na moja na nusu alfajiri'];
 $rsDepartures = [];
 foreach ($residentSafari['departure_times'] as $location => $time) {
     $departureDate = $location === 'Dar es Salaam' ? $rsArrival : $rsStart;
     $rsDepartures[$location] = [
         'label' => $departureDate->format('j F Y') . ' at ' . DateTimeImmutable::createFromFormat('!H:i', $time)->format('g:i a'),
         'meetingPoint' => $residentSafari['meeting_points'][$location] ?? '',
-        'sw' => $departureDate->format('d/m/Y') . ', ' . $time . ' (muda wa Tanzania)',
+        'sw' => $departureDate->format('d/m/Y') . ', ' . DateTimeImmutable::createFromFormat('!H:i', $time)->format('h:ia') . ' (' . ($rsSwTimeLabels[$time] ?? 'Muda wa Tanzania') . ')',
     ];
 }
 $rsCanonical = 'https://deeptanzaniatours.com/2-day-tarangire-ngorongoro-residents.php';
@@ -114,6 +116,7 @@ $rsHeaderHead = preg_replace('/<title\b[^>]*>.*?<\/title>|<meta\b[^>]*>/is', '',
 .rs-field{margin-bottom:20px}.rs-field label,.rs-field legend{display:block;font-weight:600;margin:0 0 8px;color:#2b211d}.rs-field input:not([type=radio]),.rs-field select{display:block;width:100%;min-height:50px;border:1px solid #a99e8d;border-radius:4px;padding:12px;background:#fff;color:#2b211d;font:inherit;font-size:1rem}
 .rs-field select{appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpath d='m2 3 6 6 6-6' fill='none' stroke='%232b211d' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .rs-field fieldset{border:0;min-width:0}.rs-radio{display:flex!important;align-items:flex-start;gap:10px;font-weight:400!important;margin:10px 0!important}.rs-radio input,.rs-check input{width:20px;height:20px;flex-shrink:0;margin-top:4px;accent-color:#72541e}
+.rs-availability{color:#b42318;font-weight:600;margin:0 0 16px}
 .rs-check{display:flex;align-items:flex-start;gap:12px;margin:24px 0;font-size:.9375rem}.rs-check label{cursor:pointer}.rs-submit{width:100%}.rs-error{color:#9a2424;font-size:.9375rem;font-weight:600;margin:12px 0}.rs-field [aria-invalid=true]{border-color:#9a2424!important}
 .rs-summary{background:#fff;padding:24px;border-radius:4px}.rs-summary dl{margin:0}.rs-summary dl>div{padding:12px 0;border-bottom:1px solid #e5ddd0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.rs-summary dt{color:#645b55}.rs-summary dd{margin:0;font-weight:600;color:#2b211d}.rs-summary .rs-total{font-size:1.3rem;border-bottom:0}.rs-summary p{margin-top:16px;font-size:.9375rem}
 .rs-faq details{border-bottom:1px solid #e5ddd0;padding:20px 0}.rs-faq summary{font-size:1.0625rem;font-weight:600;color:#2b211d;cursor:pointer;padding-right:20px}.rs-faq details p{margin:16px 0 0;max-width:820px}
@@ -208,7 +211,9 @@ $rsHeaderHead = preg_replace('/<title\b[^>]*>.*?<\/title>|<meta\b[^>]*>/is', '',
     </section>
 
     <section id="booking" class="rs-section" aria-labelledby="booking-title">
-        <h2 id="booking-title">Book Your Safari</h2><p>Select your departure location and number of travelers to see your total safari cost.</p>
+        <h2 id="booking-title">Book Your Safari</h2>
+        <p class="rs-availability">Only <?= (int) $residentSafari['remaining_seats'] ?> seats remaining.</p>
+        <p>Select your departure location and number of travelers to see your total safari cost.</p>
         <noscript><div class="rs-note">Please enable JavaScript to calculate your total and prepare your WhatsApp enquiry. You can also call +255 655 147 108.</div></noscript>
         <div class="rs-book-layout">
             <form id="rs-booking-form" novalidate>
@@ -272,13 +277,14 @@ $rsHeaderHead = preg_replace('/<title\b[^>]*>.*?<\/title>|<meta\b[^>]*>/is', '',
     const count = () => { const n = Number(travelers.value); return travelers.value.trim() !== '' && Number.isSafeInteger(n) && n >= 1 && Number.isSafeInteger(n * Math.max(...Object.values(config.prices))) ? n : null; };
     // Only explicit, non-personal fields enter the shared data layer. No names, cities,
     // form values, WhatsApp messages or destination URLs are sent to analytics here.
-    // GTM may route these custom events to GA4 and Meta; no second tracker is installed.
+    // Preserve the existing Google events; Meta receives only the explicit events below.
     function track(event, packageName = '') {
         const payload = {event, safari_id: 'resident_tarangire_ngorongoro'};
         if (Object.prototype.hasOwnProperty.call(config.prices, packageName)) payload.departure_package = packageName;
         else if (packageName === 'Other') payload.departure_package = 'Other';
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push(payload);
+        if (window.dttMetaPixel) window.dttMetaPixel.trackResidentEvent(event, packageName);
     }
     function update() {
         const other = location.value === 'Other';
@@ -327,17 +333,17 @@ $rsHeaderHead = preg_replace('/<title\b[^>]*>.*?<\/title>|<meta\b[^>]*>/is', '',
         error.hidden = true;
         const n = count();
         const other = location.value === 'Other';
-        const lines = ['Habari Deep Tanzania Tours,', '', other ? 'Nimesoma maelezo ya safari ya siku 2 ya Tarangire na Ngorongoro. Naomba bei ya safari kulingana na eneo ninalotoka.' : 'Nimesoma maelezo ya safari ya siku 2 ya Tarangire na Ngorongoro na ningependa kuweka nafasi.', '', 'Jina: ' + name.value.trim(), '', 'Tarehe za kutembelea hifadhi: ' + config.datesSw, '', 'Ninapoanzia safari: ' + (other ? region.value.trim() + ' (eneo lingine Tanzania)' : location.value)];
+        const lines = ['Habari Deep Tanzania Tours,', '', other ? 'Nimesoma maelezo ya safari ya siku 2 ya Tarangire na Ngorongoro. Naomba bei ya safari kulingana na eneo ninalotoka.' : 'Nimesoma maelezo ya safari ya siku 2 ya Tarangire na Ngorongoro na ningependa kufanya booking', 'Jina: ' + name.value.trim(), '', 'Ninapoanzia safari: ' + (other ? region.value.trim() + ' (eneo lingine Tanzania)' : location.value)];
         if (!other) {
             lines.push('', 'Safari inaanza: ' + config.departures[location.value].sw);
             if (config.departures[location.value].meetingPoint) lines.push('', 'Mahali pa kukutana: ' + config.departures[location.value].meetingPoint);
         }
-        lines.push('', 'Idadi ya wasafiri: ' + n);
+        lines.push('', 'Idadi : ' + n);
         if (other) {
             const transport = form.querySelector('input[name="transport"]:checked').value;
             lines.push('', 'Usafiri: ' + (transport === 'I will arrange my own transport to Arusha' ? 'Nitajipangia usafiri wangu kwenda Arusha.' : 'Nahitaji msaada wa usafiri kwenda Arusha.'), '', 'Tafadhali nitumie bei kulingana na eneo ninalotoka na hatua zinazofuata za kuweka nafasi.');
         } else {
-            lines.push('', 'Bei kwa kila mtu: ' + money(config.prices[location.value]), '', 'Jumla ya gharama: ' + money(config.prices[location.value] * n), '', 'Tafadhali nitumie hatua zinazofuata za kuthibitisha nafasi yangu.');
+            lines.push('', 'Bei kwa kila mtu: ' + money(config.prices[location.value]), '', 'Jumla : ' + money(config.prices[location.value] * n), '', 'Tafadhali naomba kujua hatua inayofuata ili kushikilia ' + (n === 1 ? 'seat yangu' : 'seats zangu'));
         }
         const url = 'https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
         track('resident_booking_form_completed', location.value);
