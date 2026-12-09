@@ -251,6 +251,8 @@ $rsHeaderHead = preg_replace('/<title\b[^>]*>.*?<\/title>|<meta\b[^>]*>/is', '',
     const form = document.getElementById('rs-booking-form');
     const bookingBar = document.querySelector('.rs-bookbar');
     let bookingSubmitted = false;
+    let whatsappRedirectPending = false;
+    window.addEventListener('pageshow', () => { whatsappRedirectPending = false; });
     function updateBookingBar() {
         const bounds = document.getElementById('booking').getBoundingClientRect();
         bookingBar.hidden = bookingSubmitted || (bounds.top < window.innerHeight && bounds.bottom > 0);
@@ -318,8 +320,9 @@ $rsHeaderHead = preg_replace('/<title\b[^>]*>.*?<\/title>|<meta\b[^>]*>/is', '',
         location.value = button.dataset.rsPackage; update();
         track('resident_package_selected', location.value);
     }));
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (whatsappRedirectPending) return;
         form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
         name.setCustomValidity(name.value.trim() ? '' : 'Please enter your full name.');
         region.setCustomValidity(location.value === 'Other' && !region.value.trim() ? 'Please enter your region or city.' : '');
@@ -331,6 +334,7 @@ $rsHeaderHead = preg_replace('/<title\b[^>]*>.*?<\/title>|<meta\b[^>]*>/is', '',
             error.hidden = false; invalid.setAttribute('aria-invalid', 'true'); invalid.focus(); return;
         }
         error.hidden = true;
+        whatsappRedirectPending = true;
         const n = count();
         const other = location.value === 'Other';
         const lines = ['Habari Deep Tanzania Tours,', '', other ? 'Nimesoma maelezo ya safari ya siku 2 ya Tarangire na Ngorongoro. Naomba bei ya safari kulingana na eneo ninalotoka.' : 'Nimesoma maelezo ya safari ya siku 2 ya Tarangire na Ngorongoro na ningependa kufanya booking', 'Jina: ' + name.value.trim(), '', 'Ninapoanzia safari: ' + (other ? region.value.trim() + ' (eneo lingine Tanzania)' : location.value)];
@@ -350,6 +354,11 @@ $rsHeaderHead = preg_replace('/<title\b[^>]*>.*?<\/title>|<meta\b[^>]*>/is', '',
         track('resident_qualified_whatsapp_click', location.value);
         bookingSubmitted = true;
         updateBookingBar();
+        try {
+            if (window.dttMetaPixel) await window.dttMetaPixel.waitForPendingEvents();
+        } catch (_) {
+            // A blocked tracker must not prevent the WhatsApp enquiry.
+        }
         window.location.assign(url);
     });
     // Clear custom errors while editing, so corrected inputs can be submitted.

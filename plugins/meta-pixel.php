@@ -15,14 +15,20 @@
     const consent = {};
     const sentOnce = new Set();
     let initialized = false;
+    let sdkLoadFailed = false;
     let ready = document.readyState !== 'loading';
 
-    function allowed() {
+    function blockedReasons() {
+        const reasons = [];
         const dnt = window.navigator.doNotTrack || window.doNotTrack;
-        return window.navigator.globalPrivacyControl !== true && dnt !== '1' && dnt !== 'yes'
-            && window.dttMarketingConsent !== false
-            && !Object.values(consent).includes('denied');
+        if (window.navigator.globalPrivacyControl === true) reasons.push('global_privacy_control');
+        if (dnt === '1' || dnt === 'yes') reasons.push('do_not_track');
+        if (window.dttMarketingConsent === false) reasons.push('marketing_consent_denied');
+        Object.keys(consent).forEach(key => { if (consent[key] === 'denied') reasons.push(key + '_denied'); });
+        return reasons;
     }
+
+    function allowed() { return blockedReasons().length === 0; }
 
     function send(method, event, data) {
         if (!allowed() || !initialized) return false;
@@ -55,16 +61,24 @@
                 if (!window._fbq) window._fbq = fbq;
                 fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
             }
+            // This is a PHP multi-page site. In-page anchor navigation must not
+            // generate additional automatic PageViews from Meta's SPA observer.
+            window.fbq.disablePushState = true;
             window.fbq('consent', 'grant');
             // Manual events only. Never enable automatic advanced matching or pass user data.
             window.fbq('set', 'autoConfig', false, pixelId);
             let alreadyInitialized = false;
+            let alreadyTracked = false;
             if (typeof window.fbq.getState === 'function') {
                 const state = window.fbq.getState();
-                alreadyInitialized = !!(state && state.pixels && state.pixels.some(pixel => String(pixel.id) === pixelId));
+                const pixels = state && Array.isArray(state.pixels) ? state.pixels : [];
+                const pixel = pixels.find(pixel => String(pixel.id) === pixelId);
+                alreadyInitialized = !!pixel;
+                alreadyTracked = !!pixel && pixel.eventCount > 0;
             }
             if (window.fbq.queue) {
                 alreadyInitialized = alreadyInitialized || window.fbq.queue.some(command => command[0] === 'init' && String(command[1]) === pixelId);
+                alreadyTracked = alreadyTracked || window.fbq.queue.some(command => (command[0] === 'track' && command[1] === 'PageView') || (command[0] === 'trackSingle' && String(command[1]) === pixelId && command[2] === 'PageView'));
             }
             if (!alreadyInitialized) window.fbq('init', pixelId);
             initialized = true;
@@ -72,10 +86,11 @@
                 const script = document.createElement('script');
                 script.async = true;
                 script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+                script.addEventListener('error', function () { sdkLoadFailed = true; }, {once: true});
                 document.head.appendChild(script);
             }
-            // A pre-existing initialization is owned by its original PageView integration.
-            if (alreadyInitialized) sentOnce.add('PageView');
+            // An initialized Pixel alone does not mean a PageView has been queued.
+            if (alreadyTracked) sentOnce.add('PageView');
         } else {
             window.fbq('consent', 'grant');
         }
@@ -104,6 +119,34 @@
     };
 
     window.dttMetaPixel = {
+        // Queuing an event is not confirmation that Meta received it.
+        getStatus: function () {
+            return {
+                pixelId: pixelId,
+                consentAllowed: allowed(),
+                blockedReasons: blockedReasons(),
+                initialized: initialized,
+                sdkReady: typeof window.fbq === 'function' && typeof window.fbq.callMethod === 'function',
+                sdkLoadFailed: sdkLoadFailed,
+                queuedOnceEvents: Array.from(sentOnce)
+            };
+        },
+        // Give the SDK a bounded opportunity to flush before leaving for WhatsApp.
+        // No extra beacons, consent bypasses or retries of qualified Lead events.
+        waitForPendingEvents: function () {
+            if (!allowed() || sdkLoadFailed) return Promise.resolve();
+            return new Promise(resolve => {
+                const started = Date.now();
+                function check() {
+                    if (!allowed() || sdkLoadFailed) { resolve(); return; }
+                    if (typeof window.fbq === 'function' && typeof window.fbq.callMethod === 'function') {
+                        setTimeout(resolve, Math.min(500, Math.max(0, 1500 - (Date.now() - started))));
+                    } else if (Date.now() - started >= 1500) resolve();
+                    else setTimeout(check, 50);
+                }
+                check();
+            });
+        },
         // A future/custom consent manager can set window.dttMarketingConsent before
         // this script and call setConsent(true/false) when the visitor changes it.
         setConsent: function (granted) {
