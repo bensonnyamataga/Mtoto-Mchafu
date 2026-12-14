@@ -99,7 +99,7 @@ $schema = [
 
     <section class="kilimanjaro-expedition jm-section" id="itinerary" aria-labelledby="itinerary-title">
         <div class="expedition-container">
-            <h2 class="schedule-heading" id="itinerary-title">Your 3-day Tarangire and Ngorongoro itinerary</h2>
+            <h2 class="schedule-heading" id="itinerary-title">Your 2-day Tarangire and Ngorongoro itinerary</h2>
             <div class="trekking-schedule">
                 <article class="trek-day">
                     <div class="day-header-section"><div class="day-indicator">Day 1</div><h3 class="day-title-text">Arusha → Tarangire → Mto wa Mbu</h3></div>
